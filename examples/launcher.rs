@@ -209,12 +209,12 @@ mod icon_cache {
             return None;
         }
         let header: [u8; HEADER_LEN as usize] =
-            mmap.as_slice(0, HEADER_LEN).ok()?.try_into().ok()?;
+            mmap.as_slice_bytes(0, HEADER_LEN).ok()?.try_into().ok()?;
         if u64::from_le_bytes(header) != source_stamp(source)? {
             return None;
         }
         Some(
-            mmap.as_slice(HEADER_LEN, rgba_byte_len(size))
+            mmap.as_slice_bytes(HEADER_LEN, rgba_byte_len(size))
                 .ok()?
                 .to_vec(),
         )
